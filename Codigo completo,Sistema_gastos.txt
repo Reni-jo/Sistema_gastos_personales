@@ -1,0 +1,334 @@
+# SISTEMA DE CONTROL DE GASTOS PERSONALES
+ 
+# 1. SOLICITAR EL PRESUPUESTO DISPONIBLE
+while True:
+    try:
+        # float permite ingresar números con decimales
+        presupuesto = float(input("Ingrese su presupuesto disponible: "))
+ 
+        # Verificar que el presupuesto sea mayor que cero
+        if presupuesto > 0:
+            break  # Sale del ciclo si el dato es correcto
+        else:
+            print("El presupuesto debe ser mayor que cero.")
+ 
+    except ValueError:
+        # Se ejecuta si la persona escribe algo que no es numérico
+        print("Ingrese un valor numérico válido.")
+ 
+ 
+# 2. SOLICITAR LA CANTIDAD DE DÍAS
+while True:
+    try:
+        # int permite ingresar solamente números enteros
+        cantidad_dias = int(input("Ingrese la cantidad de días: "))
+ 
+        if cantidad_dias > 0:
+            break
+        else:
+            print("La cantidad de días debe ser mayor que cero.")
+ 
+    except ValueError:
+        print("Ingrese un número entero válido.")
+ 
+ 
+# 3. SOLICITAR LA CANTIDAD DE CATEGORÍAS
+while True:
+    try:
+        cantidad_categorias = int(input("Ingrese la cantidad de categorías: "))
+ 
+        if cantidad_categorias > 0:
+            break
+        else:
+            print("La cantidad de categorías debe ser mayor que cero.")
+ 
+    except ValueError:
+        print("Ingrese un número entero válido.")
+ 
+ 
+# 4. CREAR UNA LISTA PARA GUARDAR LOS NOMBRES
+categorias = []
+ 
+# Repetir la solicitud según la cantidad de categorías indicada
+for i in range(cantidad_categorias):
+ 
+    # Solicitar el nombre de cada categoría
+    nombre = input("Ingrese el nombre de la categoría: ")
+ 
+    # Agregar el nombre a la lista
+    categorias.append(nombre)
+ 
+ 
+# 5. MOSTRAR LA CONFIGURACIÓN REGISTRADA
+print("\nConfiguración registrada correctamente.")
+print("Presupuesto:", presupuesto)
+print("Días:", cantidad_dias)
+print("Categorías:", categorias)
+
+# 6. REGISTRO DE GASTOS EN UNA MATRIZ
+ 
+# Crear una matriz vacía para almacenar los gastos
+gastos = []
+ 
+# Recorrer cada día
+for i in range(cantidad_dias):
+ 
+    # Crear una fila para guardar los gastos del día
+    fila = []
+ 
+    print("\nDía", i + 1)
+ 
+    # Recorrer cada categoría
+    for j in range(cantidad_categorias):
+ 
+        while True:
+            try:
+                # Solicitar el gasto de la categoría correspondiente
+                monto = float(input("Ingrese el gasto de " + categorias[j] + ": "))
+ 
+                # Validar que el gasto no sea negativo
+                if monto >= 0:
+                    fila.append(monto)
+                    break
+                else:
+                    print("El gasto no puede ser negativo.")
+ 
+            except ValueError:
+                print("Ingrese un monto numérico válido.")
+ 
+    # Agregar la fila completa a la matriz
+    gastos.append(fila)
+ 
+ 
+# 7. MOSTRAR LA MATRIZ DE GASTOS
+print("\nRegistro de gastos completado.")
+ 
+for i in range(cantidad_dias):
+    print("Día", i + 1, ":", gastos[i])
+
+
+  # 8. CALCULAR EL RESUMEN GENERAL
+ 
+# Inicializar el acumulador del gasto total
+gasto_total = 0
+ 
+# Recorrer la matriz para sumar todos los gastos
+for i in range(cantidad_dias):
+    for j in range(cantidad_categorias):
+        gasto_total = gasto_total + gastos[i][j]
+ 
+ 
+# Calcular el presupuesto restante
+presupuesto_restante = presupuesto - gasto_total
+ 
+# Calcular el porcentaje del presupuesto utilizado
+porcentaje_utilizado = (gasto_total / presupuesto) * 100
+ 
+# Calcular el promedio de gasto diario
+promedio_diario = gasto_total / cantidad_dias
+ 
+ 
+# 9. MOSTRAR EL RESUMEN GENERAL
+ 
+print("\n----- RESUMEN GENERAL -----")
+ 
+print("Gasto total del periodo: ₡", format(gasto_total, ".2f"))
+ 
+print("Presupuesto restante: ₡", format(presupuesto_restante, ".2f"))
+ 
+print("Porcentaje utilizado:", format(porcentaje_utilizado, ".2f"), "%")
+ 
+print("Promedio de gasto diario: ₡", format(promedio_diario, ".2f"))
+
+
+# 10. ANALISIS DE LOS GASTOS
+ 
+# Crear una lista para guardar el total gastado por día
+totales_dias = []
+ 
+# Calcular el gasto de cada día
+for i in range(cantidad_dias):
+    total_dia = 0
+ 
+    for j in range(cantidad_categorias):
+        total_dia = total_dia + gastos[i][j]
+ 
+    totales_dias.append(total_dia)
+ 
+ 
+# Encontrar el día con mayor y menor gasto
+mayor_gasto_dia = max(totales_dias)
+menor_gasto_dia = min(totales_dias)
+ 
+dia_mayor_gasto = totales_dias.index(mayor_gasto_dia) + 1
+dia_menor_gasto = totales_dias.index(menor_gasto_dia) + 1
+ 
+ 
+# Crear una lista para guardar el total por categoría
+totales_categorias = []
+ 
+# Calcular el gasto de cada categoría
+for j in range(cantidad_categorias):
+    total_categoria = 0
+ 
+    for i in range(cantidad_dias):
+        total_categoria = total_categoria + gastos[i][j]
+ 
+    totales_categorias.append(total_categoria)
+ 
+ 
+# Encontrar la categoría con mayor y menor gasto
+mayor_gasto_categoria = max(totales_categorias)
+menor_gasto_categoria = min(totales_categorias)
+ 
+categoria_mayor_gasto = totales_categorias.index(mayor_gasto_categoria)
+categoria_menor_gasto = totales_categorias.index(menor_gasto_categoria)
+ 
+ 
+# 11. MOSTRAR LOS RESULTADOS DEL ANALISIS
+ 
+print("\n----- ANALISIS DE GASTOS -----")
+ 
+print("Día con mayor gasto:", dia_mayor_gasto)
+print("Monto:", format(mayor_gasto_dia, ".2f"))
+ 
+print("Día con menor gasto:", dia_menor_gasto)
+print("Monto:", format(menor_gasto_dia, ".2f"))
+ 
+print("Categoría con mayor gasto:", categorias[categoria_mayor_gasto])
+print("Monto:", format(mayor_gasto_categoria, ".2f"))
+ 
+print("Categoría con menor gasto:",
+      categorias[categoria_menor_gasto])
+ 
+print("Monto:", format(menor_gasto_categoria, ".2f"))
+
+
+# 12. ANALIZAR LOS DIAS Y EL PRESUPUESTO
+ 
+# Contar los días que superaron el promedio diario
+dias_superiores_promedio = 0
+ 
+for i in range(cantidad_dias):
+    if totales_dias[i] > promedio_diario:
+        dias_superiores_promedio = dias_superiores_promedio + 1
+ 
+ 
+# Contar los días sin gastos
+dias_sin_gastos = 0
+ 
+for i in range(cantidad_dias):
+    if totales_dias[i] == 0:
+        dias_sin_gastos = dias_sin_gastos + 1
+ 
+ 
+# Verificar si se superó el presupuesto
+if gasto_total > presupuesto:
+    print("\n¡Atención! Se superó el presupuesto.")
+else:
+    print("\nEl presupuesto no fue superado.")
+ 
+ 
+# 13. ANALIZAR LAS CATEGORIAS
+ 
+print("\n----- ANALISIS ADICIONAL -----")
+ 
+print("Días con gastos superiores al promedio:",
+      dias_superiores_promedio)
+ 
+print("Días sin gastos:", dias_sin_gastos)
+ 
+# Revisar si alguna categoría supera el 40% del gasto total
+if gasto_total > 0:
+    for j in range(cantidad_categorias):
+ 
+        porcentaje_categoria = (totales_categorias[j] / gasto_total) * 100
+ 
+        if porcentaje_categoria > 40:
+            print("La categoría", categorias[j],
+                  "representa más del 40% del gasto.")
+ 
+        else:
+            print("La categoría", categorias[j],
+                  "no supera el 40% del gasto.")
+
+
+# 14. MENU PRINCIPAL
+ 
+while True:
+ 
+    print("\n===== MENU PRINCIPAL =====")
+    print("1. Consultar gastos de un día")
+    print("2. Consultar gastos de una categoría")
+    print("3. Mostrar resumen general")
+    print("4. Salir")
+ 
+    opcion = input("Seleccione una opción: ")
+ 
+    # Consultar gastos de un día
+    if opcion == "1":
+ 
+        try:
+            dia = int(input("Ingrese el número del día: "))
+ 
+            if dia >= 1 and dia <= cantidad_dias:
+                print("\nGastos del día", dia)
+ 
+                for j in range(cantidad_categorias):
+                    print(categorias[j], ": ₡",
+                          format(gastos[dia - 1][j], ".2f"))
+ 
+            else:
+                print("El día seleccionado no existe.")
+ 
+        except ValueError:
+            print("Debe ingresar un número entero.")
+ 
+    # Consultar gastos de una categoría
+    elif opcion == "2":
+ 
+        print("\nCategorías disponibles:")
+ 
+        for j in range(cantidad_categorias):
+            print(j + 1, "-", categorias[j])
+ 
+        try:
+            numero = int(input("Seleccione una categoría: "))
+ 
+            if numero >= 1 and numero <= cantidad_categorias:
+                posicion = numero - 1
+ 
+                print("\nGastos de", categorias[posicion])
+ 
+                for i in range(cantidad_dias):
+                    print("Día", i + 1, ": ₡",
+                          format(gastos[i][posicion], ".2f"))
+ 
+                print("Total: ₡",
+                      format(totales_categorias[posicion], ".2f"))
+ 
+            else:
+                print("La categoría seleccionada no existe.")
+ 
+        except ValueError:
+            print("Debe ingresar un número entero.")
+ 
+    # Mostrar resumen general
+    elif opcion == "3":
+ 
+        print("\n===== RESUMEN GENERAL =====")
+        print("Gasto total: ₡", format(gasto_total, ".2f"))
+        print("Presupuesto restante: ₡",
+              format(presupuesto_restante, ".2f"))
+        print("Porcentaje utilizado:",
+              format(porcentaje_utilizado, ".2f"), "%")
+        print("Promedio diario: ₡",
+              format(promedio_diario, ".2f"))
+ 
+    # Salir del programa
+    elif opcion == "4":
+        print("Gracias por utilizar el sistema.")
+        break
+ 
+    else:
+        print("Opción inválida. Intente nuevamente.")
